@@ -58,7 +58,7 @@ c4.metric("Médiane éditeurs", euros(editeur.median()) if len(editeur) >= 30 el
 st.caption(f"Population : développeurs professionnels salariés en France, enquête 2026, niveau : {niveau}. "
            f"ESN n = {len(esn)}, éditeurs n = {len(editeur)}.")
 
-# Figure de synthèse : progression avec l'expérience, sur toute la population.
+# Figure de synthèse : progression avec l'expérience, sur toute la population. TEST
 st.subheader("Le salaire progresse avec l'expérience")
 courbe = courbe_salaire(population, "larges")
 fig = px.bar(courbe, x="Tranche", y="mediane", text="n",
