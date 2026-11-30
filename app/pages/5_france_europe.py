@@ -2,6 +2,7 @@ import plotly.express as px
 import streamlit as st
 
 from composants import afficher_figure
+from donnees import assurer_donnees
 from salaires.axes.axe5_france_europe import (
     DESCRIPTION,
     definir_population_europe,
@@ -20,6 +21,7 @@ GRIS = "#a3a3a3"
 
 @st.cache_data
 def charger_population_europe():
+    assurer_donnees()
     return definir_population_europe(charger_brut())
 
 

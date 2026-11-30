@@ -11,6 +11,13 @@ st.set_page_config(page_title="Salaires des développeurs en France", layout="wi
 ESN = "IT services, consulting, systems integration, or managed services"
 EDITEUR = "Software development"
 
+
+
+def euros(montant):
+    """Montant en euros avec une espace comme séparateur de milliers : 44 500 €."""
+    return f"{montant:,.0f} €".replace(",", " ")
+
+
 population = charger_population()
 df = filtre_niveau(population)
 niveau = st.session_state["niveau"]
@@ -33,11 +40,10 @@ if comparable:
         f"Les ESN paient leurs développeurs {ecart_pct:.0f} % de moins que les éditeurs de logiciels"
     )
     st.write(
-        f"Salaire médian déclaré : {esn.median():,.0f} € en ESN contre {editeur.median():,.0f} € "
-        f"chez les éditeurs, soit {ecart:,.0f} € d'écart. Les profils expérimentés sont les plus "
+        f"Salaire médian déclaré : {euros(esn.median())} en ESN contre {euros(editeur.median())} "
+        f"chez les éditeurs, soit {euros(ecart)} d'écart. Les profils expérimentés sont les plus "
         "exposés à un départ vers un éditeur : l'axe 1 montre la progression avec l'expérience, "
         "l'axe 4 détaille l'écart par secteur."
-        .replace(",", " ")
     )
 else:
     st.subheader("Comparaison ESN et éditeurs indisponible pour ce niveau")
@@ -45,10 +51,10 @@ else:
 
 # Indicateurs clés.
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Salaire médian", f"{df['SalaireEUR'].median():,.0f} €".replace(",", " "))
+c1.metric("Salaire médian", euros(df["SalaireEUR"].median()))
 c2.metric("Répondants", len(df))
-c3.metric("Médiane ESN", f"{esn.median():,.0f} €".replace(",", " ") if len(esn) >= 30 else "n < 30")
-c4.metric("Médiane éditeurs", f"{editeur.median():,.0f} €".replace(",", " ") if len(editeur) >= 30 else "n < 30")
+c3.metric("Médiane ESN", euros(esn.median()) if len(esn) >= 30 else "n < 30")
+c4.metric("Médiane éditeurs", euros(editeur.median()) if len(editeur) >= 30 else "n < 30")
 st.caption(f"Population : développeurs professionnels salariés en France, enquête 2026, niveau : {niveau}. "
            f"ESN n = {len(esn)}, éditeurs n = {len(editeur)}.")
 

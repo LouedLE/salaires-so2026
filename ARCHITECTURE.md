@@ -25,7 +25,8 @@ app/pages/N_*.py                une page par axe, filtres et vues
 
 | Fonctionnalité | Fichiers | Fonctions |
 |----------------|----------|-----------|
-| Téléchargement des données | scripts/telecharger_donnees.py | telecharger |
+| Téléchargement des données | src/salaires/telechargement.py, scripts/telecharger_donnees.py | telecharger, donnees_presentes |
+| Téléchargement au premier lancement (déploiement) | app/donnees.py | assurer_donnees |
 | Chargement | src/salaires/chargement.py | charger_brut |
 | Population | src/salaires/population.py | definir_population, ajouter_niveau |
 | Population mise en cache | app/donnees.py | charger_population |
