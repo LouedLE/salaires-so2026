@@ -28,6 +28,8 @@ Si elles manquent au lancement de l'appli, `app/donnees.py` les télécharge aut
 
 ## Appli en ligne
 
+[salaires-dev-france.streamlit.app](https://salaires-dev-france.streamlit.app/)
+
 Déployée sur Streamlit Community Cloud depuis ce dépôt (fichier principal `app/Accueil.py`,
 dépendances lues dans `uv.lock`). Au premier lancement, l'appli télécharge l'enquête (environ 120 Mo).
 
